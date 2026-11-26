@@ -180,6 +180,7 @@ input[type=file]{padding:6px;font-size:12px}
 .support-link:hover{ transform:translateY(-1px); animation-play-state:paused; }
 .support-link svg{ flex-shrink:0; }
 .support-link.kofi{ background:#FF5E5B; color:#fff; border-color:#E54744; }
+@media (pointer:coarse){ #installAppLink{ font-size:13px !important; min-height:36px; } }
 .support-link.kofi:hover{ box-shadow:0 4px 12px -4px rgba(255,94,91,.6); }
 .support-link.bmac{ background:#FFDD00; color:#1F2937; border-color:#E6C400; }
 .support-link.bmac:hover{ box-shadow:0 4px 12px -4px rgba(255,221,0,.7); }
@@ -2324,6 +2325,7 @@ input[type=file]{padding:6px;font-size:12px}
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn" id="settings-export-btn">Backup all data</button>
             <button class="btn" id="settings-import-btn">Restore from backup</button>
+            <button class="btn" id="settings-install-btn" style="display:none">Install app</button>
             <button class="btn btn-danger" id="settings-wipe-btn" style="margin-left:auto">Wipe all data</button>
           </div>
         </div>
@@ -5616,12 +5618,12 @@ function updateCounts(){
   document.getElementById('clientCount').textContent = state.clients.length;
 }
 
-function toast(msg){
+function toast(msg, ms){
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toast._t);
-  toast._t = setTimeout(()=> el.classList.remove('show'), 2200);
+  toast._t = setTimeout(()=> el.classList.remove('show'), ms || 2200);
 }
 
 document.getElementById('newDocBtn').onclick = () => {
@@ -5740,18 +5742,35 @@ if (!state.business.email && !state.documents.length && !state.clients.length){
   let deferredPrompt = null;
   const installBox = document.getElementById('installApp');
   const installLink = document.getElementById('installAppLink');
+  // The sidebar is collapsed on phones, so Settings → Data & backup carries the same button.
+  const settingsInstall = document.getElementById('settings-install-btn');
+  const showInstall = (on) => {
+    if (installBox) installBox.style.display = on ? 'block' : 'none';
+    if (settingsInstall) settingsInstall.style.display = on ? '' : 'none';
+  };
+  if (settingsInstall) settingsInstall.onclick = () => installLink && installLink.click();
 
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();              // suppress Chrome's mini-infobar
     deferredPrompt = e;
-    if (installBox) installBox.style.display = 'block';
+    showInstall(true);
   });
+
+  // Safari (iPhone, iPad, Mac) never fires beforeinstallprompt, so show the
+  // link there too and explain how to add the app instead.
+  const ua = navigator.userAgent;
+  const isIOS = /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isMacSafari = !isIOS && /Macintosh/.test(ua) && /Version\/(1[7-9]|[2-9]\d)/.test(ua) && /Safari\//.test(ua) && !/Chrome|Chromium|Edg|Firefox|OPR/.test(ua);
+  const isStandalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (!isStandalone && (isIOS || isMacSafari)) showInstall(true);
 
   if (installLink){
     installLink.onclick = async (e) => {
       e.preventDefault();
       if (!deferredPrompt){
-        toast('Install via your browser menu → Add to Home Screen');
+        if (isIOS) toast('Tap the Share button, then Add to Home Screen', 6000);
+        else if (isMacSafari) toast('In Safari, choose File, then Add to Dock', 6000);
+        else toast('Install from your browser menu: Install app or Add to Home Screen', 6000);
         return;
       }
       deferredPrompt.prompt();
@@ -5761,13 +5780,13 @@ if (!state.business.email && !state.documents.length && !state.clients.length){
       }
       // The prompt can only be shown once. Discard it whichever way the user went.
       deferredPrompt = null;
-      installBox.style.display = 'none';
+      showInstall(false);
     };
   }
 
   // Once installed, hide the link (the app might still launch in browser mode briefly)
   window.addEventListener('appinstalled', () => {
-    if (installBox) installBox.style.display = 'none';
+    showInstall(false);
     deferredPrompt = null;
   });
 
