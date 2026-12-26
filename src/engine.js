@@ -87,15 +87,19 @@ const digitsCache = {};
 const curDigits = c => digitsCache[c] ??= (() => { try { return new Intl.NumberFormat('en', { style:'currency', currency:c }).resolvedOptions().maximumFractionDigits; } catch { return 2; } })();
 const roundCur = (n, c) => { const m = 10 ** curDigits(c); return Math.round((n + Math.sign(n) * 1e-9) * m) / m; };
 const symOf = c => SYMBOL[c] || c;
-const fmtNum = (n, c, lang = 'en') => clean(new Intl.NumberFormat(LOCALE[lang], { minimumFractionDigits: curDigits(c), maximumFractionDigits: curDigits(c), useGrouping: 'always' }).format(n || 0));
+// Portuguese and Spanish number formats differ between Europe and Latin America, so the currency decides
+const AMERICAS = { BRL:'pt-BR', MXN:'es-MX', ARS:'es-AR', CLP:'es-CL', COP:'es-CO', PEN:'es-PE', UYU:'es-UY', PYG:'es-PY', BOB:'es-BO', CRC:'es-CR', DOP:'es-DO', GTQ:'es-GT', HNL:'es-HN', NIO:'es-NI', PAB:'es-PA' };
+const amLoc = (lang, c) => (lang === 'pt' || lang === 'es') && AMERICAS[c]?.startsWith(lang) ? AMERICAS[c] : '';
+const locOf = (lang, c) => amLoc(lang, c) || LOCALE[lang];
+const fmtNum = (n, c, lang = 'en') => clean(new Intl.NumberFormat(locOf(lang, c), { minimumFractionDigits: curDigits(c), maximumFractionDigits: curDigits(c), useGrouping: 'always' }).format(n || 0));
 function money(n, c, lang = 'en'){
   const s = symOf(c), v = fmtNum(Math.abs(n), c, lang), neg = n < 0 ? '−' : '';
-  if (['fr','es','pt','de','it'].includes(lang)) return neg + v + '\u00a0' + s;
+  if (['fr','es','pt','de','it'].includes(lang) && !amLoc(lang, c)) return neg + v + '\u00a0' + s;
   return neg + s + (/[A-Za-z]$/.test(s) ? '\u00a0' : '') + v;
 }
 function fmtDate(iso, lang = 'en', cc){
   if (!iso) return ''; const d = new Date(iso.slice(0, 10) + 'T00:00:00'); if (isNaN(d)) return '';
-  return clean(d.toLocaleDateString(lang === 'en' && cc === 'US' ? 'en-US' : LOCALE[lang], { day:'numeric', month:'short', year:'numeric' }));
+  return clean(d.toLocaleDateString(lang === 'en' && cc === 'US' ? 'en-US' : LOCALE[lang], { day: lang === 'pt' ? '2-digit' : 'numeric', month:'short', year:'numeric' }));
 }
 
 // ---- totals ----
@@ -389,7 +393,7 @@ function compose(doc, biz, lv, opt){
   // ---- line items ----
   const st = T.table, PX = st === 'grid' || st === 'fill' || st === 'zebra' ? 7 : 0;
   const items = doc.items.filter(i => nz(i.d) || +i.r), rates = new Set(t.groups.map(g => g.key)), showTax = t.kra ? kra && (rates.size > 1 || biz.vatReg) : doc.taxMode !== 'none' && rates.size > 1;
-  const cells = items.map(it => { const q = +it.q || 0, i = doc.items.indexOf(it); return { it, q: clean(q.toLocaleString(LOCALE[lang], { maximumFractionDigits: 3 })), u: unitText(it.u, q, lang), r: fmtNum(+it.r || 0, cur, lang), t: t.kra && doc.etims?.cuInv ? kraKey(it.t) : rateOf(it.t).toLocaleString(LOCALE[lang]) + '%', a: fmtNum(t.lines[i], cur, lang) }; });
+  const cells = items.map(it => { const q = +it.q || 0, i = doc.items.indexOf(it); return { it, q: clean(q.toLocaleString(locOf(lang, cur), { maximumFractionDigits: 3 })), u: unitText(it.u, q, lang), r: fmtNum(+it.r || 0, cur, lang), t: t.kra && doc.etims?.cuInv ? kraKey(it.t) : rateOf(it.t).toLocaleString(LOCALE[lang]) + '%', a: fmtNum(t.lines[i], cur, lang) }; });
   const HS = Math.min(8.2, lv.fs), cw = (h, vals, b) => Math.max(textW(h, F, 1, HS), ...vals.map(v => textW(v, F, b, lv.fs)), 0);
   const hR = `${X.rate} (${sym})`, hA = `${X.amount} (${sym})`;
   const wA = cw(hA, cells.map(c => c.a), 1), wR = cw(hR, cells.map(c => c.r)), wT = showTax ? cw(X.tax, cells.map(c => c.t)) + 14 : 0, wQ = Math.min(80, cw(X.qty, cells.map(c => c.q + ' ' + c.u)));
@@ -423,7 +427,7 @@ function compose(doc, biz, lv, opt){
   gridEnd();
 
   // ---- totals, with payment details beside them ----
-  const taxName = doc.taxLabel || COUNTRIES[biz.country]?.tax || 'Tax', rs = [], pct = n => (+n).toLocaleString(LOCALE[lang], { maximumFractionDigits: 2 }) + '%';
+  const taxName = doc.taxLabel || COUNTRIES[biz.country]?.tax || 'Tax', rs = [], pct = n => (+n).toLocaleString(locOf(lang, doc.currency), { maximumFractionDigits: 2 }) + '%';
   const taxed = t.groups.filter(g => g.rate || kra && doc.etims?.cuInv), extra = t.disc || taxed.length || t.wht || t.paid;
   if (extra) rs.push([X.subtotal, mny(t.sub)]);
   if (t.disc) rs.push([X.discount + (doc.disc.type === 'percent' ? ' ' + pct(doc.disc.value) : ''), mny(-t.disc)]);
