@@ -46,6 +46,16 @@ Each one works with your logo and signature, in 16 colours or your own brand col
 - **What you are owed.** Unpaid and overdue totals, and yearly reports by currency as PDF or CSV.
 - **More than one business.** Each has its own logo, numbering and payment details.
 
+## Invoice rules by country
+
+Before you download, InvoYou checks the invoice against the rules it knows for your country and links to anything missing.
+
+- **42 countries with specific checks:** the EU, the UK, Australia, New Zealand, Singapore, India, Japan, South Africa, Canada, Switzerland, Norway, the UAE, Bahrain, Oman, Thailand and Kenya. These cover details such as the "Tax invoice" title, date of supply, reverse charge wording and VAT shown in local currency.
+- **All other countries:** basic checks only, such as names, addresses, tax numbers and descriptions.
+- **Government systems:** many countries require invoices to go through an official system, such as SdI in Italy or CFDI in Mexico. InvoYou tells you when that applies, but it does not connect to those systems. There, the PDF is a copy for your client and not the official invoice.
+
+Rules were last checked on 26 December 2026. They change, and InvoYou is not tax advice.
+
 ## Small PDFs with real text
 
 A typical invoice is 10 to 40 KB, small enough for any inbox or WhatsApp chat. Clients can select, search and copy the text, so an account number never has to be typed out by hand.
@@ -73,6 +83,7 @@ This joins the files in `src/` into `index.html`. Edit `src/`, never `index.html
 | File | Contents |
 | --- | --- |
 | `src/data.js` | Countries, tax rates, languages, services, terms, templates |
+| `src/rules.js` | Invoice rules and government systems by country |
 | `src/engine.js` | Page layout, preview and PDF writer |
 | `src/app.js` | Screens, storage and eTIMS checks |
 | `src/app.css` | Styles |
@@ -83,6 +94,7 @@ This joins the files in `src/` into `index.html`. Edit `src/`, never `index.html
 
 - Raise `VERSION` in `sw.js` with every release.
 - Cloudflare Pages deploys `main` automatically, with no build command, so commit the built `index.html`.
+- Rules in `src/rules.js` come from [Article 226 of the EU VAT Directive](https://www.legislation.gov.uk/eudr/2006/112/article/226), [HMRC](https://www.gov.uk/hmrc-internal-manuals/vat-trader-records/vatrec5010), the [ATO](https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/tax-invoices/what-your-invoice-needs-to-include), [CBIC](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule46_v1.00.html), [SARS](https://www.sars.gov.za/businesses-and-employers/government/tax-invoices/) and others. Government systems come from trackers by [EY](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/tax-guides/documents/ey-gl-e-invoicing-developments-tracker-08-2026.pdf) and [LookupTax](https://www.lookuptax.com/docs/einvoicing-status-networks). Recheck them every few months.
 - Tax rates change. Check `src/data.js` against [PwC's VAT table](https://taxsummaries.pwc.com/quick-charts/value-added-tax-vat-rates) from time to time.
 - Chinese, Japanese, Korean and Arabic text cannot be printed yet. The app warns when it leaves characters out.
 - Fonts are subsets of IBM Plex Sans, IBM Plex Mono, Source Serif 4, Manrope and Barlow Semi Condensed, under the SIL Open Font License 1.1, renamed as the licence requires.

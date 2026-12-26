@@ -2,161 +2,161 @@
 // REFERENCE DATA: countries, labels, services, terms, templates
 // ============================================================
 
-// code | name | currency | tax name | standard rate, then other common rates | tax ID label | paper | invoice platform to check
+// code | name | currency | tax name | standard rate, then other common rates | tax ID label | paper
 const COUNTRY_ROWS = `
-AL|Albania|ALL|VAT|20|NIPT||
-AE|United Arab Emirates|AED|VAT|5|TRN||
-AO|Angola|AOA|IVA|14,7,5|NIF||
-AR|Argentina|ARS|IVA|21,10.5,27|CUIT||ARCA electronic invoicing
-AM|Armenia|AMD|VAT|20|TIN||
-AT|Austria|EUR|USt|20,13,10|UID||
-AU|Australia|AUD|GST|10|ABN||
-AZ|Azerbaijan|AZN|VAT|18|TIN||
-BA|Bosnia and Herzegovina|BAM|PDV|17|PDV ID||
-BB|Barbados|BBD|VAT|17.5|TIN|L|
-BD|Bangladesh|BDT|VAT|15,10,7.5,5|BIN||
-BE|Belgium|EUR|VAT|21,12,6|VAT no.||Peppol for business customers
-BG|Bulgaria|EUR|VAT|20,9|VAT no.||
-BH|Bahrain|BHD|VAT|10|VAT no.||
-BI|Burundi|BIF|TVA|18|NIF||
-BJ|Benin|XOF|TVA|18|IFU||e-MECeF
-BO|Bolivia|BOB|IVA|13|NIT|L|SIN electronic invoicing
-BR|Brazil|BRL|ISS|5,4,3,2|CNPJ / CPF||NFS-e
-BS|Bahamas|BSD|VAT|10|TIN|L|
-BW|Botswana|BWP|VAT|14|TIN||
-BY|Belarus|BYN|VAT|20|UNP||
-CA|Canada|CAD|GST/HST|5,13,14,15|GST/HST no.|L|
-CD|DR Congo|CDF|TVA|16|NIF||
-CG|Congo|XAF|TVA|18.9|NIU||
-CH|Switzerland|CHF|MWST|8.1,3.8,2.6|UID||
-CI|Côte d'Ivoire|XOF|TVA|18,9|NCC||FNE
-CL|Chile|CLP|IVA|19|RUT|L|SII electronic invoicing
-CM|Cameroon|XAF|TVA|19.25|NIU||
-CN|China|CNY|VAT|6,9,13|USCC||fapiao
-CO|Colombia|COP|IVA|19,5|NIT|L|DIAN electronic invoicing
-CR|Costa Rica|CRC|IVA|13,4,2,1|Cédula|L|Hacienda electronic invoicing
-CV|Cabo Verde|CVE|IVA|15|NIF||
-CY|Cyprus|EUR|VAT|19,9,5|VAT no.||
-CZ|Czechia|CZK|DPH|21,12|DIČ||
-DE|Germany|EUR|MwSt.|19,7|USt-IdNr.||e-invoice formats for business customers
-DK|Denmark|DKK|Moms|25|CVR||
-DO|Dominican Republic|DOP|ITBIS|18,16|RNC|L|e-CF
-DZ|Algeria|DZD|TVA|19,9|NIF||
-EC|Ecuador|USD|IVA|15|RUC||SRI electronic invoicing
-EE|Estonia|EUR|KM|24,13,9|KMKR||
-EG|Egypt|EGP|VAT|14|TRN||ETA e-invoicing
-ES|Spain|EUR|IVA|21,10,4|NIF||
-ET|Ethiopia|ETB|VAT|15|TIN||
-FI|Finland|EUR|ALV|25.5,10|Y-tunnus||
-FR|France|EUR|TVA|20,10,5.5|N° TVA||
-GA|Gabon|XAF|TVA|18|NIF||
-GB|United Kingdom|GBP|VAT|20,5|VAT no.||
-GE|Georgia|GEL|VAT|18|TIN||
-GH|Ghana|GHS|VAT and levies|20,15|TIN||GRA E-VAT
-GM|Gambia|GMD|VAT|15|TIN||
-GN|Guinea|GNF|TVA|18|NIF||
-GQ|Equatorial Guinea|XAF|IVA|15|NIF||
-GR|Greece|EUR|ΦΠΑ|24,13,6|ΑΦΜ||myDATA
-GT|Guatemala|GTQ|IVA|12|NIT|L|FEL
-GY|Guyana|GYD|VAT|14|TIN|L|
-HK|Hong Kong|HKD|Tax|0|BR no.||
-HN|Honduras|HNL|ISV|15,18|RTN|L|
-HR|Croatia|EUR|PDV|25,13,5|OIB||
-HU|Hungary|HUF|ÁFA|27,18,5|Adószám||NAV online reporting
-ID|Indonesia|IDR|PPN|12,11|NPWP||
-IE|Ireland|EUR|VAT|23,13.5,9|VAT no.||
-IL|Israel|ILS|VAT|18|VAT no.||allocation numbers for larger invoices
-IN|India|INR|GST|18,5,40|GSTIN||IRP e-invoicing above the turnover threshold
-IS|Iceland|ISK|VSK|24,11|VSK no.||
-IT|Italy|EUR|IVA|22,10,5,4|P.IVA||SdI
-JM|Jamaica|JMD|GCT|15|TRN|L|
-JO|Jordan|JOD|GST|16|TIN||JoFotara
-JP|Japan|JPY|JCT|10,8|T-number||
-KE|Kenya|KES|VAT|16,8|KRA PIN||
-KH|Cambodia|KHR|VAT|10|TIN||
-KR|South Korea|KRW|VAT|10|BRN||
-KW|Kuwait|KWD|Tax|0|Reg. no.||
-KZ|Kazakhstan|KZT|VAT|16|BIN / IIN||
-LA|Laos|LAK|VAT|10|TIN||
-LB|Lebanon|LBP|VAT|11|TIN||
-LC|Saint Lucia|XCD|VAT|12.5|TIN|L|
-LI|Liechtenstein|CHF|MWST|8.1,3.8,2.6|UID||
-LK|Sri Lanka|LKR|VAT|18|TIN||
-LR|Liberia|LRD|VAT|13|TIN|L|
-LS|Lesotho|LSL|VAT|15|TIN||
-LT|Lithuania|EUR|PVM|21,12,5|PVM no.||
-LU|Luxembourg|EUR|TVA|17,14,8|N° TVA||
-LV|Latvia|EUR|PVN|21,12|PVN no.||
-MA|Morocco|MAD|TVA|20,10|ICE||
-MD|Moldova|MDL|TVA|20,8|IDNO||
-ME|Montenegro|EUR|PDV|21,15,7|PIB||
-MG|Madagascar|MGA|TVA|20|NIF||
-MK|North Macedonia|MKD|DDV|18,10,5|EDB||
-ML|Mali|XOF|TVA|18|NIF||
-MN|Mongolia|MNT|VAT|10|TIN||
-MR|Mauritania|MRU|TVA|16|NIF||
-MT|Malta|EUR|VAT|18,7,5|VAT no.||
-MU|Mauritius|MUR|VAT|15|BRN / TAN||
-MW|Malawi|MWK|VAT|17.5|TIN||
-MX|Mexico|MXN|IVA|16,8|RFC|L|CFDI
-MY|Malaysia|MYR|SST|8,6|SST no.||MyInvois
-MZ|Mozambique|MZN|IVA|16|NUIT||
-NA|Namibia|NAD|VAT|15|TIN||
-NE|Niger|XOF|TVA|19|NIF||
-NG|Nigeria|NGN|VAT|7.5|TIN||
-NI|Nicaragua|NIO|IVA|15|RUC|L|
-NL|Netherlands|EUR|btw|21,9|Btw-id||
-NO|Norway|NOK|MVA|25,15,12|Org. no.||
-NP|Nepal|NPR|VAT|13|PAN||
-NZ|New Zealand|NZD|GST|15|GST no.||
-OM|Oman|OMR|VAT|5|VAT no.||
-PA|Panama|USD|ITBMS|7,10|RUC|L|
-PE|Peru|PEN|IGV|18|RUC||SUNAT electronic invoicing
-PG|Papua New Guinea|PGK|GST|10|TIN||
-PH|Philippines|PHP|VAT|12|TIN|L|
-PK|Pakistan|PKR|Sales tax|18,16,15|NTN||
-PL|Poland|PLN|VAT|23,8,5|NIP||KSeF
-PR|Puerto Rico|USD|IVU|11.5,4|EIN|L|
-PS|Palestine|ILS|VAT|16|Tax no.||
-PT|Portugal|EUR|IVA|23,13,6|NIF||certified billing software
-PY|Paraguay|PYG|IVA|10,5|RUC||
-QA|Qatar|QAR|Tax|0|TIN||
-RO|Romania|RON|TVA|21,11|CUI||RO e-Factura
-RS|Serbia|RSD|PDV|20,10|PIB||SEF
-RU|Russia|RUB|НДС|22,10|ИНН||
-RW|Rwanda|RWF|VAT|18|TIN||EBM
-SA|Saudi Arabia|SAR|VAT|15|VAT no.||ZATCA e-invoicing
-SC|Seychelles|SCR|VAT|15|TIN||
-SE|Sweden|SEK|Moms|25,12,6|VAT no.||
-SG|Singapore|SGD|GST|9|UEN||
-SI|Slovenia|EUR|DDV|22,9.5,5|ID za DDV||
-SK|Slovakia|EUR|DPH|23,19,5|IČ DPH||
-SL|Sierra Leone|SLE|GST|15|TIN||
-SN|Senegal|XOF|TVA|18|NINEA||
-SO|Somalia|USD|Sales tax|5|TIN||
-SS|South Sudan|SSP|Sales tax|18|TIN||
-SV|El Salvador|USD|IVA|13|NIT|L|DTE
-SZ|Eswatini|SZL|VAT|15|TIN||
-TD|Chad|XAF|TVA|18|NIF||
-TG|Togo|XOF|TVA|18|NIF||
-TH|Thailand|THB|VAT|7|Tax ID||
-TN|Tunisia|TND|TVA|19,13,7|Matricule fiscal||
-TR|Türkiye|TRY|KDV|20,10,1|VKN||e-Fatura and e-Arşiv
-TT|Trinidad and Tobago|TTD|VAT|12.5|BIR no.|L|
-TW|Taiwan|TWD|VAT|5|UBN||eGUI
-TZ|Tanzania|TZS|VAT|18,16|TIN||EFD and VFD receipts
-UA|Ukraine|UAH|VAT|20,14,7|EDRPOU||
-UG|Uganda|UGX|VAT|18|TIN||EFRIS
-US|United States|USD|Sales tax|0|EIN|L|
-UY|Uruguay|UYU|IVA|22,10|RUT||CFE
-UZ|Uzbekistan|UZS|VAT|12|TIN||
-VE|Venezuela|VES|IVA|16,8|RIF|L|
-VN|Vietnam|VND|VAT|10,8,5|MST||e-invoice via the tax authority
-ZA|South Africa|ZAR|VAT|15|VAT no.||
-ZM|Zambia|ZMW|VAT|16|TPIN||Smart Invoice
+AL|Albania|ALL|VAT|20|NIPT|
+AE|United Arab Emirates|AED|VAT|5|TRN|
+AO|Angola|AOA|IVA|14,7,5|NIF|
+AR|Argentina|ARS|IVA|21,10.5,27|CUIT|
+AM|Armenia|AMD|VAT|20|TIN|
+AT|Austria|EUR|USt|20,13,10|UID|
+AU|Australia|AUD|GST|10|ABN|
+AZ|Azerbaijan|AZN|VAT|18|TIN|
+BA|Bosnia and Herzegovina|BAM|PDV|17|PDV ID|
+BB|Barbados|BBD|VAT|17.5|TIN|L
+BD|Bangladesh|BDT|VAT|15,10,7.5,5|BIN|
+BE|Belgium|EUR|VAT|21,12,6|VAT no.|
+BG|Bulgaria|EUR|VAT|20,9|VAT no.|
+BH|Bahrain|BHD|VAT|10|VAT no.|
+BI|Burundi|BIF|TVA|18|NIF|
+BJ|Benin|XOF|TVA|18|IFU|
+BO|Bolivia|BOB|IVA|13|NIT|L
+BR|Brazil|BRL|ISS|5,4,3,2|CNPJ / CPF|
+BS|Bahamas|BSD|VAT|10|TIN|L
+BW|Botswana|BWP|VAT|14|TIN|
+BY|Belarus|BYN|VAT|20|UNP|
+CA|Canada|CAD|GST/HST|5,13,14,15|GST/HST no.|L
+CD|DR Congo|CDF|TVA|16|NIF|
+CG|Congo|XAF|TVA|18.9|NIU|
+CH|Switzerland|CHF|MWST|8.1,3.8,2.6|UID|
+CI|Côte d'Ivoire|XOF|TVA|18,9|NCC|
+CL|Chile|CLP|IVA|19|RUT|L
+CM|Cameroon|XAF|TVA|19.25|NIU|
+CN|China|CNY|VAT|6,9,13|USCC|
+CO|Colombia|COP|IVA|19,5|NIT|L
+CR|Costa Rica|CRC|IVA|13,4,2,1|Cédula|L
+CV|Cabo Verde|CVE|IVA|15|NIF|
+CY|Cyprus|EUR|VAT|19,9,5|VAT no.|
+CZ|Czechia|CZK|DPH|21,12|DIČ|
+DE|Germany|EUR|MwSt.|19,7|USt-IdNr.|
+DK|Denmark|DKK|Moms|25|CVR|
+DO|Dominican Republic|DOP|ITBIS|18,16|RNC|L
+DZ|Algeria|DZD|TVA|19,9|NIF|
+EC|Ecuador|USD|IVA|15|RUC|
+EE|Estonia|EUR|KM|24,13,9|KMKR|
+EG|Egypt|EGP|VAT|14|TRN|
+ES|Spain|EUR|IVA|21,10,4|NIF|
+ET|Ethiopia|ETB|VAT|15|TIN|
+FI|Finland|EUR|ALV|25.5,10|Y-tunnus|
+FR|France|EUR|TVA|20,10,5.5|N° TVA|
+GA|Gabon|XAF|TVA|18|NIF|
+GB|United Kingdom|GBP|VAT|20,5|VAT no.|
+GE|Georgia|GEL|VAT|18|TIN|
+GH|Ghana|GHS|VAT and levies|20,15|TIN|
+GM|Gambia|GMD|VAT|15|TIN|
+GN|Guinea|GNF|TVA|18|NIF|
+GQ|Equatorial Guinea|XAF|IVA|15|NIF|
+GR|Greece|EUR|ΦΠΑ|24,13,6|ΑΦΜ|
+GT|Guatemala|GTQ|IVA|12|NIT|L
+GY|Guyana|GYD|VAT|14|TIN|L
+HK|Hong Kong|HKD|Tax|0|BR no.|
+HN|Honduras|HNL|ISV|15,18|RTN|L
+HR|Croatia|EUR|PDV|25,13,5|OIB|
+HU|Hungary|HUF|ÁFA|27,18,5|Adószám|
+ID|Indonesia|IDR|PPN|12,11|NPWP|
+IE|Ireland|EUR|VAT|23,13.5,9|VAT no.|
+IL|Israel|ILS|VAT|18|VAT no.|
+IN|India|INR|GST|18,5,40|GSTIN|
+IS|Iceland|ISK|VSK|24,11|VSK no.|
+IT|Italy|EUR|IVA|22,10,5,4|P.IVA|
+JM|Jamaica|JMD|GCT|15|TRN|L
+JO|Jordan|JOD|GST|16|TIN|
+JP|Japan|JPY|JCT|10,8|T-number|
+KE|Kenya|KES|VAT|16,8|KRA PIN|
+KH|Cambodia|KHR|VAT|10|TIN|
+KR|South Korea|KRW|VAT|10|BRN|
+KW|Kuwait|KWD|Tax|0|Reg. no.|
+KZ|Kazakhstan|KZT|VAT|16|BIN / IIN|
+LA|Laos|LAK|VAT|10|TIN|
+LB|Lebanon|LBP|VAT|11|TIN|
+LC|Saint Lucia|XCD|VAT|12.5|TIN|L
+LI|Liechtenstein|CHF|MWST|8.1,3.8,2.6|UID|
+LK|Sri Lanka|LKR|VAT|18|TIN|
+LR|Liberia|LRD|VAT|13|TIN|L
+LS|Lesotho|LSL|VAT|15|TIN|
+LT|Lithuania|EUR|PVM|21,12,5|PVM no.|
+LU|Luxembourg|EUR|TVA|17,14,8|N° TVA|
+LV|Latvia|EUR|PVN|21,12|PVN no.|
+MA|Morocco|MAD|TVA|20,10|ICE|
+MD|Moldova|MDL|TVA|20,8|IDNO|
+ME|Montenegro|EUR|PDV|21,15,7|PIB|
+MG|Madagascar|MGA|TVA|20|NIF|
+MK|North Macedonia|MKD|DDV|18,10,5|EDB|
+ML|Mali|XOF|TVA|18|NIF|
+MN|Mongolia|MNT|VAT|10|TIN|
+MR|Mauritania|MRU|TVA|16|NIF|
+MT|Malta|EUR|VAT|18,7,5|VAT no.|
+MU|Mauritius|MUR|VAT|15|BRN / TAN|
+MW|Malawi|MWK|VAT|17.5|TIN|
+MX|Mexico|MXN|IVA|16,8|RFC|L
+MY|Malaysia|MYR|SST|8,6|SST no.|
+MZ|Mozambique|MZN|IVA|16|NUIT|
+NA|Namibia|NAD|VAT|15|TIN|
+NE|Niger|XOF|TVA|19|NIF|
+NG|Nigeria|NGN|VAT|7.5|TIN|
+NI|Nicaragua|NIO|IVA|15|RUC|L
+NL|Netherlands|EUR|btw|21,9|Btw-id|
+NO|Norway|NOK|MVA|25,15,12|Org. no.|
+NP|Nepal|NPR|VAT|13|PAN|
+NZ|New Zealand|NZD|GST|15|GST no.|
+OM|Oman|OMR|VAT|5|VAT no.|
+PA|Panama|USD|ITBMS|7,10|RUC|L
+PE|Peru|PEN|IGV|18|RUC|
+PG|Papua New Guinea|PGK|GST|10|TIN|
+PH|Philippines|PHP|VAT|12|TIN|L
+PK|Pakistan|PKR|Sales tax|18,16,15|NTN|
+PL|Poland|PLN|VAT|23,8,5|NIP|
+PR|Puerto Rico|USD|IVU|11.5,4|EIN|L
+PS|Palestine|ILS|VAT|16|Tax no.|
+PT|Portugal|EUR|IVA|23,13,6|NIF|
+PY|Paraguay|PYG|IVA|10,5|RUC|
+QA|Qatar|QAR|Tax|0|TIN|
+RO|Romania|RON|TVA|21,11|CUI|
+RS|Serbia|RSD|PDV|20,10|PIB|
+RU|Russia|RUB|НДС|22,10|ИНН|
+RW|Rwanda|RWF|VAT|18|TIN|
+SA|Saudi Arabia|SAR|VAT|15|VAT no.|
+SC|Seychelles|SCR|VAT|15|TIN|
+SE|Sweden|SEK|Moms|25,12,6|VAT no.|
+SG|Singapore|SGD|GST|9|UEN|
+SI|Slovenia|EUR|DDV|22,9.5,5|ID za DDV|
+SK|Slovakia|EUR|DPH|23,19,5|IČ DPH|
+SL|Sierra Leone|SLE|GST|15|TIN|
+SN|Senegal|XOF|TVA|18|NINEA|
+SO|Somalia|USD|Sales tax|5|TIN|
+SS|South Sudan|SSP|Sales tax|18|TIN|
+SV|El Salvador|USD|IVA|13|NIT|L
+SZ|Eswatini|SZL|VAT|15|TIN|
+TD|Chad|XAF|TVA|18|NIF|
+TG|Togo|XOF|TVA|18|NIF|
+TH|Thailand|THB|VAT|7|Tax ID|
+TN|Tunisia|TND|TVA|19,13,7|Matricule fiscal|
+TR|Türkiye|TRY|KDV|20,10,1|VKN|
+TT|Trinidad and Tobago|TTD|VAT|12.5|BIR no.|L
+TW|Taiwan|TWD|VAT|5|UBN|
+TZ|Tanzania|TZS|VAT|18,16|TIN|
+UA|Ukraine|UAH|VAT|20,14,7|EDRPOU|
+UG|Uganda|UGX|VAT|18|TIN|
+US|United States|USD|Sales tax|0|EIN|L
+UY|Uruguay|UYU|IVA|22,10|RUT|
+UZ|Uzbekistan|UZS|VAT|12|TIN|
+VE|Venezuela|VES|IVA|16,8|RIF|L
+VN|Vietnam|VND|VAT|10,8,5|MST|
+ZA|South Africa|ZAR|VAT|15|VAT no.|
+ZM|Zambia|ZMW|VAT|16|TPIN|
 `.trim().split('\n').map(r => {
-  const [cc, name, cur, tax, rates, id, paper, einv] = r.split('|');
-  return { cc, name, cur, tax, rates: rates.split(',').map(Number), id, paper: paper === 'L' ? 'letter' : 'a4', einv };
+  const [cc, name, cur, tax, rates, id, paper] = r.split('|');
+  return { cc, name, cur, tax, rates: rates.split(',').map(Number), id, paper: paper === 'L' ? 'letter' : 'a4' };
 }).sort((a, b) => a.name.localeCompare(b.name));
 const COUNTRIES = Object.fromEntries(COUNTRY_ROWS.map(c => [c.cc, c]));
 const CURRENCIES = [...new Set(COUNTRY_ROWS.map(c => c.cur))].sort();
@@ -182,16 +182,16 @@ const DOC_TYPES = {
 
 // ---- document languages ----
 const LANGS = { en:'English', sw:'Kiswahili', fr:'Français', es:'Español', pt:'Português', de:'Deutsch', it:'Italiano', nl:'Nederlands' };
-const L10N_KEYS = ['invoice','quotation','proforma','credit','receipt','billTo','preparedFor','from','details','number','date','due','validUntil','po','ref','description','qty','rate','tax','amount','subtotal','discount','total','amountDue','paid','withholding','terms','payTo','page','continued','authorized','received','incl'];
+const L10N_KEYS = ['invoice','quotation','proforma','credit','receipt','billTo','preparedFor','from','details','number','date','due','validUntil','po','ref','description','qty','rate','tax','amount','subtotal','discount','total','amountDue','paid','withholding','terms','payTo','page','continued','authorized','received','incl','supplied'];
 const L10N = {
-  en:'Invoice|Quotation|Pro forma invoice|Credit note|Receipt|Billed to|Prepared for|From|Details|Number|Date|Due|Valid until|PO number|Reference|Description|Qty|Rate|Tax|Amount|Subtotal|Discount|Total|Amount due|Paid|Withholding tax|Terms|Payment details|Page {n} of {t}|continued|Authorised signature|Amount received|{tax} included',
-  sw:'Ankara|Nukuu ya bei|Ankara ya awali|Hati ya mkopo|Risiti|Kwa|Imeandaliwa kwa|Kutoka|Maelezo|Nambari|Tarehe|Mwisho wa kulipa|Halali hadi|Nambari ya PO|Rejea|Maelezo ya huduma|Idadi|Bei|Kodi|Kiasi|Jumla ndogo|Punguzo|Jumla|Kiasi cha kulipa|Kilicholipwa|Kodi ya zuio|Masharti|Maelezo ya malipo|Ukurasa {n} wa {t}|inaendelea|Sahihi|Kiasi kilichopokelewa|{tax} imejumuishwa',
-  fr:"Facture|Devis|Facture pro forma|Avoir|Reçu|Facturé à|Préparé pour|Émetteur|Détails|Numéro|Date|Échéance|Valable jusqu'au|Bon de commande|Référence|Désignation|Qté|Prix unitaire|Taxe|Montant|Sous-total|Remise|Total|Montant dû|Payé|Retenue à la source|Conditions|Coordonnées de paiement|Page {n} sur {t}|suite|Signature autorisée|Montant reçu|{tax} incluse",
-  es:'Factura|Presupuesto|Factura proforma|Nota de crédito|Recibo|Facturado a|Preparado para|Emisor|Detalles|Número|Fecha|Vencimiento|Válido hasta|Orden de compra|Referencia|Descripción|Cant.|Precio|Impuesto|Importe|Subtotal|Descuento|Total|Importe a pagar|Pagado|Retención|Condiciones|Datos de pago|Página {n} de {t}|continuación|Firma autorizada|Importe recibido|{tax} incluido',
-  pt:'Fatura|Orçamento|Fatura pró-forma|Nota de crédito|Recibo|Faturado a|Preparado para|Emitente|Detalhes|Número|Data|Vencimento|Válido até|Ordem de compra|Referência|Descrição|Qtd.|Preço|Imposto|Valor|Subtotal|Desconto|Total|Valor a pagar|Pago|Retenção na fonte|Condições|Dados de pagamento|Página {n} de {t}|continuação|Assinatura autorizada|Valor recebido|{tax} incluído',
-  de:'Rechnung|Angebot|Proforma-Rechnung|Gutschrift|Quittung|Rechnung an|Angebot für|Von|Angaben|Nummer|Datum|Fällig am|Gültig bis|Bestellnummer|Referenz|Beschreibung|Menge|Preis|Steuer|Betrag|Zwischensumme|Rabatt|Gesamtbetrag|Zahlbetrag|Bezahlt|Quellensteuer|Bedingungen|Zahlungsangaben|Seite {n} von {t}|Fortsetzung|Unterschrift|Erhaltener Betrag|{tax} enthalten',
-  it:'Fattura|Preventivo|Fattura proforma|Nota di credito|Ricevuta|Fatturato a|Preparato per|Da|Dettagli|Numero|Data|Scadenza|Valido fino al|Ordine di acquisto|Riferimento|Descrizione|Qtà|Prezzo|Imposta|Importo|Subtotale|Sconto|Totale|Importo dovuto|Pagato|Ritenuta|Condizioni|Dati di pagamento|Pagina {n} di {t}|continua|Firma autorizzata|Importo ricevuto|{tax} inclusa',
-  nl:'Factuur|Offerte|Pro-formafactuur|Creditnota|Kwitantie|Factuur aan|Opgesteld voor|Van|Gegevens|Nummer|Datum|Vervaldatum|Geldig tot|Inkoopnummer|Referentie|Omschrijving|Aantal|Tarief|Btw|Bedrag|Subtotaal|Korting|Totaal|Te betalen|Betaald|Bronbelasting|Voorwaarden|Betaalgegevens|Pagina {n} van {t}|vervolg|Handtekening|Ontvangen bedrag|{tax} inbegrepen'
+  en:'Invoice|Quotation|Pro forma invoice|Credit note|Receipt|Billed to|Prepared for|From|Details|Number|Date|Due|Valid until|PO number|Reference|Description|Qty|Rate|Tax|Amount|Subtotal|Discount|Total|Amount due|Paid|Withholding tax|Terms|Payment details|Page {n} of {t}|continued|Authorised signature|Amount received|{tax} included|Date of supply',
+  sw:'Ankara|Nukuu ya bei|Ankara ya awali|Hati ya mkopo|Risiti|Kwa|Imeandaliwa kwa|Kutoka|Maelezo|Nambari|Tarehe|Mwisho wa kulipa|Halali hadi|Nambari ya PO|Rejea|Maelezo ya huduma|Idadi|Bei|Kodi|Kiasi|Jumla ndogo|Punguzo|Jumla|Kiasi cha kulipa|Kilicholipwa|Kodi ya zuio|Masharti|Maelezo ya malipo|Ukurasa {n} wa {t}|inaendelea|Sahihi|Kiasi kilichopokelewa|{tax} imejumuishwa|Tarehe ya huduma',
+  fr:"Facture|Devis|Facture pro forma|Avoir|Reçu|Facturé à|Préparé pour|Émetteur|Détails|Numéro|Date|Échéance|Valable jusqu'au|Bon de commande|Référence|Désignation|Qté|Prix unitaire|Taxe|Montant|Sous-total|Remise|Total|Montant dû|Payé|Retenue à la source|Conditions|Coordonnées de paiement|Page {n} sur {t}|suite|Signature autorisée|Montant reçu|{tax} incluse|Date de prestation",
+  es:'Factura|Presupuesto|Factura proforma|Nota de crédito|Recibo|Facturado a|Preparado para|Emisor|Detalles|Número|Fecha|Vencimiento|Válido hasta|Orden de compra|Referencia|Descripción|Cant.|Precio|Impuesto|Importe|Subtotal|Descuento|Total|Importe a pagar|Pagado|Retención|Condiciones|Datos de pago|Página {n} de {t}|continuación|Firma autorizada|Importe recibido|{tax} incluido|Fecha de operación',
+  pt:'Fatura|Orçamento|Fatura pró-forma|Nota de crédito|Recibo|Faturado a|Preparado para|Emitente|Detalhes|Número|Data|Vencimento|Válido até|Ordem de compra|Referência|Descrição|Qtd.|Preço|Imposto|Valor|Subtotal|Desconto|Total|Valor a pagar|Pago|Retenção na fonte|Condições|Dados de pagamento|Página {n} de {t}|continuação|Assinatura autorizada|Valor recebido|{tax} incluído|Data da prestação',
+  de:'Rechnung|Angebot|Proforma-Rechnung|Gutschrift|Quittung|Rechnung an|Angebot für|Von|Angaben|Nummer|Datum|Fällig am|Gültig bis|Bestellnummer|Referenz|Beschreibung|Menge|Preis|Steuer|Betrag|Zwischensumme|Rabatt|Gesamtbetrag|Zahlbetrag|Bezahlt|Quellensteuer|Bedingungen|Zahlungsangaben|Seite {n} von {t}|Fortsetzung|Unterschrift|Erhaltener Betrag|{tax} enthalten|Leistungsdatum',
+  it:'Fattura|Preventivo|Fattura proforma|Nota di credito|Ricevuta|Fatturato a|Preparato per|Da|Dettagli|Numero|Data|Scadenza|Valido fino al|Ordine di acquisto|Riferimento|Descrizione|Qtà|Prezzo|Imposta|Importo|Subtotale|Sconto|Totale|Importo dovuto|Pagato|Ritenuta|Condizioni|Dati di pagamento|Pagina {n} di {t}|continua|Firma autorizzata|Importo ricevuto|{tax} inclusa|Data prestazione',
+  nl:'Factuur|Offerte|Pro-formafactuur|Creditnota|Kwitantie|Factuur aan|Opgesteld voor|Van|Gegevens|Nummer|Datum|Vervaldatum|Geldig tot|Inkoopnummer|Referentie|Omschrijving|Aantal|Tarief|Btw|Bedrag|Subtotaal|Korting|Totaal|Te betalen|Betaald|Bronbelasting|Voorwaarden|Betaalgegevens|Pagina {n} van {t}|vervolg|Handtekening|Ontvangen bedrag|{tax} inbegrepen|Leverdatum'
 };
 for (const k in L10N){ const v = L10N[k].split('|'); L10N[k] = Object.fromEntries(L10N_KEYS.map((key, i) => [key, v[i]])); }
 

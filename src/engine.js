@@ -231,7 +231,7 @@ function docColors(doc){
   if (!/^#[0-9a-f]{6}$/i.test(accent)) accent = '#3646D3';
   return { ink, accent, onAccent: onColor(accent), accentText: lum(accent) > .3 ? mix(accent, '#000000', .5) : accent, muted: mix(ink, '#ffffff', .38), hair: mix(ink, '#ffffff', .82), tint: mix(accent, '#ffffff', .88), zebra: mix(accent, '#ffffff', .94) };
 }
-const docTitle = (doc, biz, lang) => isKra(doc, biz) && doc.type === 'invoice' && doc.etims?.cuInv ? 'Tax invoice' : L10N[lang][doc.type];
+const docTitle = (doc, biz, lang) => doc.type === 'invoice' && (isKra(doc, biz) && doc.etims?.cuInv || biz.vatReg && taxInvoiceTitle(biz.country) && calc(doc, biz).tax > 0) ? 'Tax invoice' : L10N[lang][doc.type];
 const unitText = (u, q, lang) => { u = u || ''; const k = UNIT_KEYS.indexOf(u); if (UNIT_L10N[lang] && k >= 0){ const [a, b] = UNIT_L10N[lang].split('|')[k].split('/'); return q === 1 ? a : b || a; } if (lang !== 'en' || !UNITS.includes(u) || q === 1) return u; return u + 's'; };
 
 function layoutDoc(doc, biz, opt = {}){
@@ -262,9 +262,10 @@ function compose(doc, biz, lv, opt){
 
   const nz = v => clean(v).trim();
   const addr = nz(biz.address).split('\n').map(s => s.trim()).filter(Boolean).join(', ');
-  const taxLine = biz.taxId ? (COUNTRIES[biz.country]?.id || 'Tax ID') + ' ' + nz(biz.taxId) : '';
-  const sellerLines = [addr, [biz.email, biz.phone, biz.web].map(nz).filter(Boolean).join('  ·  '), [taxLine, nz(biz.regNo)].filter(Boolean).join('  ·  ')].filter(Boolean);
-  const sellerList = [...nz(biz.address).split('\n'), biz.email, biz.phone, biz.web, taxLine, biz.regNo].map(nz).filter(Boolean);
+  const taxLine = biz.taxId ? (COUNTRIES[biz.country]?.id || 'Tax ID') + ' ' + nz(biz.taxId) + (biz.vatReg && biz.country === 'NO' && !/mva/i.test(biz.taxId) ? ' MVA' : biz.vatReg && biz.country === 'CH' && !/mwst|tva|iva/i.test(biz.taxId) ? ' MWST' : '') : '';
+  const regNo = nz(biz.regNo) && (biz.country === 'FR' && /^[\d ]+$/.test(biz.regNo) ? 'SIREN ' : '') + nz(biz.regNo);
+  const sellerLines = [addr, [biz.email, biz.phone, biz.web].map(nz).filter(Boolean).join('  ·  '), [taxLine, regNo].filter(Boolean).join('  ·  ')].filter(Boolean);
+  const sellerList = [...nz(biz.address).split('\n'), biz.email, biz.phone, biz.web, taxLine, regNo].map(nz).filter(Boolean);
 
   // logo and name on one row when they fit, so the header stays short
   function identity(x, top, w, align = 'left', o = {}){
@@ -285,6 +286,7 @@ function compose(doc, biz, lv, opt){
     const r = [];
     if (!T.numInTitle) r.push([X.number, nz(doc.no)]);
     r.push([X.date, fmtDate(doc.date, lang, biz.country) + (kra && doc.time ? ' ' + doc.time : '')]);
+    if (doc.supply && (isInv || doc.type === 'credit')) r.push([X.supplied, fmtDate(doc.supply, lang, biz.country)]);
     if (doc.due && isInv) r.push([X.due, fmtDate(doc.due, lang, biz.country)]);
     if (doc.due && (doc.type === 'quotation' || doc.type === 'proforma')) r.push([X.validUntil, fmtDate(doc.due, lang, biz.country)]);
     if (nz(doc.po)) r.push([X.po, nz(doc.po)]);
@@ -428,11 +430,11 @@ function compose(doc, biz, lv, opt){
 
   // ---- totals, with payment details beside them ----
   const taxName = doc.taxLabel || COUNTRIES[biz.country]?.tax || 'Tax', rs = [], pct = n => (+n).toLocaleString(locOf(lang, doc.currency), { maximumFractionDigits: 2 }) + '%';
-  const taxed = t.groups.filter(g => g.rate || kra && doc.etims?.cuInv), extra = t.disc || taxed.length || t.wht || t.paid;
+  const many = !t.kra && doc.taxMode !== 'none' && t.groups.length > 1 && t.tax, taxed = t.groups.filter(g => g.rate || many || kra && doc.etims?.cuInv), extra = t.disc || taxed.length || t.wht || t.paid;
   if (extra) rs.push([X.subtotal, mny(t.sub)]);
   if (t.disc) rs.push([X.discount + (doc.disc.type === 'percent' ? ' ' + pct(doc.disc.value) : ''), mny(-t.disc)]);
   for (const g of taxed){
-    const name = t.kra ? KRA_TAX[g.key].name : taxName + ' ' + pct(g.rate);
+    const name = t.kra ? KRA_TAX[g.key].name : taxName + ' ' + pct(g.rate) + (many ? ' × ' + mny(g.taxable) : '');
     if (!t.kra && doc.splitTax && biz.country === 'IN'){ rs.push(['CGST ' + pct(g.rate / 2), mny(g.tax / 2)], ['SGST ' + pct(g.rate / 2), mny(g.tax / 2)]); continue; }
     rs.push([t.inc && g.rate ? X.incl.replace('{tax}', name) : name, mny(g.tax)]);
   }
@@ -465,6 +467,14 @@ function compose(doc, biz, lv, opt){
     fresh = false; y = head(X.terms, TL, y) + 1; // wrap paragraph by paragraph so text carried to the next page uses that page's full width
     let queue = terms.split('\n'); while (queue.length){ const w = wrap(queue.shift(), F, 0, S, TR - TL); while (w.length){ if (y + LH > BOTTOM){ const wasW = TR - TL; nextPage(); fresh = false; if (TR - TL !== wasW){ queue.unshift(w.join(' ')); break; } } text(w[0], TL, base(y, LH, S), { f: F, size: S, color: C.ink }); w.shift(); y += LH; } }
   }
+  // ---- statements the seller's country asks for ----
+  const legal = [], home = COUNTRIES[biz.country]?.cur;
+  if (isInv || doc.type === 'credit'){
+    if (nz(doc.taxNote) && !t.tax) legal.push(nz(doc.taxNote));
+    if (+doc.fx > 0 && home && home !== cur && t.tax) legal.push(`${taxName}: ${money(roundCur(t.tax * doc.fx, home), home, lang)} · ${X.total}: ${money(roundCur(t.total * doc.fx, home), home, lang)} (1 ${cur} = ${(+doc.fx).toLocaleString(LOCALE[lang], { maximumFractionDigits: 6 })} ${home})`);
+    if (biz.country === 'IN' && nz(doc.pos)) legal.push('Place of supply: ' + nz(doc.pos)); if (biz.country === 'IN' && biz.vatReg) legal.push('Tax payable under reverse charge: ' + (isReverse(doc.taxNote) ? 'Yes' : 'No'));
+  }
+  if (legal.length){ const ls = legal.flatMap(l => wrap(l, F, 0, S, TR - TL)); y += 10; room(ls.length * LH); for (const l of ls){ text(l, TL, base(y, LH, S), { f: F, size: S, color: C.ink }); y += LH; } }
   // ---- signature ----
   const sig = doc.sign !== false && imgInfo(biz.signature);
   if (sig){ let h = 36, w = sig.w * h / sig.h; if (w > 150){ w = 150; h = sig.h * w / sig.w; } y += 14; room(h + 28); image(biz.signature, TL, y, w, h); y += h + 3; y = small(nz(biz.contact) || nz(biz.name), TL, y, 200, { b: 1 }); y = small(X.authorized, TL, y, 200, { color: C.muted }); }
