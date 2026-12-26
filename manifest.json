@@ -1,16 +1,20 @@
 {
   "id": "/?source=pwa",
-  "name": "InvoYou by Storitellah",
+  "name": "InvoYou",
   "short_name": "InvoYou",
-  "description": "Simple invoicing for independent work.",
+  "description": "Free invoices and quotations for freelancers. No account needed.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F5F7FB",
-  "theme_color": "#3646D3",
+  "background_color": "#F3F4F8",
+  "theme_color": "#ffffff",
   "lang": "en",
-  "categories": ["business", "finance", "productivity"],
+  "categories": [
+    "business",
+    "finance",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "/icons/icon-192.png",
@@ -43,21 +47,36 @@
       "short_name": "Invoice",
       "description": "Start a new invoice",
       "url": "/?action=new-invoice&source=pwa-shortcut",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "New quotation",
       "short_name": "Quote",
       "description": "Start a new quotation",
       "url": "/?action=new-quote&source=pwa-shortcut",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
-      "name": "History",
-      "short_name": "History",
+      "name": "Documents",
+      "short_name": "Documents",
       "description": "View saved documents",
       "url": "/?view=history&source=pwa-shortcut",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ],
   "screenshots": [
@@ -66,42 +85,42 @@
       "sizes": "1280x800",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Editor — create invoices and quotations with live preview"
+      "label": "Write an invoice with a live preview"
     },
     {
       "src": "/screenshots/history-desktop.png",
       "sizes": "1280x800",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "History — all your invoices and quotations in one place"
+      "label": "All documents and what is unpaid"
     },
     {
       "src": "/screenshots/insights-desktop.png",
       "sizes": "1280x800",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Insights — track paid, outstanding, and overdue at a glance"
+      "label": "Reports by year and currency"
     },
     {
       "src": "/screenshots/editor-mobile.png",
       "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Editor on mobile"
+      "label": "Write an invoice with a live preview"
     },
     {
       "src": "/screenshots/history-mobile.png",
       "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "History on mobile"
+      "label": "All documents and what is unpaid"
     },
     {
       "src": "/screenshots/insights-mobile.png",
       "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Insights on mobile"
+      "label": "Reports by year and currency"
     }
   ]
 }
