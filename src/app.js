@@ -221,12 +221,22 @@ async function pdfOf(d){ const p = bizOf(d); await imagesReady([p.logo, p.signat
 function saveBlob(b, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); }
 async function kraGate(d){ if (!isKra(d, bizOf(d)) || d.etims?.cuInv) return true; return ask('Not registered with KRA yet', 'You can still send this as an ordinary invoice. Register it on eTIMS so your client can claim the expense.', 'Continue'); }
 async function output(d, how){
-  if (!await kraGate(d)) return; try { const b = await pdfOf(d), n = fileName(d);
+  if (!await kraGate(d)) return; try { if (how === 'print' && desktopChrome()) return await printPages(d);
+    const b = await pdfOf(d), n = fileName(d);
     if (how === 'share'){ const f = new File([b], n, { type:'application/pdf' }); if (navigator.canShare({ files: [f] })){ await navigator.share({ files: [f], title: n }); return; } }
     if (how === 'print') return printPdf(b, n); saveBlob(b, n); toast(`Saved ${n}, ${kb(b.size)}`);
   } catch (e){ if (e.name !== 'AbortError'){ console.error(e); toast('The PDF could not be made: ' + e.message, 6000); } }
 }
 const downloadDoc = d => output(d, 'save');
+// Chrome prints a PDF at full size on whatever paper the printer used last, so an invoice is cut off on small paper.
+// Printing the same page drawing instead lets it scale to the chosen paper.
+const desktopChrome = () => /Chrome\//.test(navigator.userAgent) && !/Mobi|Android/.test(navigator.userAgent);
+async function printPages(d){
+  const p = bizOf(d); await imagesReady([p.logo, p.signature]); const m = layoutDoc(d, p, opts()), title = document.title;
+  $('#print')?.remove(); const el = document.createElement('div'); el.id = 'print'; el.innerHTML = m.pages.map(x => pageSVG(m, x)).join(''); document.body.append(el);
+  await document.fonts.ready; await Promise.all([...new Set($$('image', el).map(i => i.getAttribute('href')))].map(src => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); }));
+  addEventListener('afterprint', () => { el.remove(); document.title = title; }, { once: true }); document.title = fileName(d).replace(/\.pdf$/, ''); print();
+}
 function printPdf(b, n){
   const u = URL.createObjectURL(b), ua = navigator.userAgent; if (/Mobi|Android|iP(hone|ad)|Firefox/.test(ua) || /Safari/.test(ua) && !/Chrome/.test(ua)){ if (!window.open(u, '_blank')) saveBlob(b, n); return; }
   $('#pf')?.remove(); const f = document.createElement('iframe'); f.id = 'pf'; f.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0'; f.onload = () => setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch { window.open(u, '_blank'); } }, 300); f.src = u; document.body.append(f);

@@ -60,3 +60,12 @@ dialog{ width:min(620px,calc(100vw - 24px)); max-height:calc(100dvh - 32px); pad
 }
 @media (max-width:380px){ .form .grid2{ grid-template-columns:1fr } .bar [data-act=print]{ display:none } }
 @media (prefers-reduced-motion:reduce){ *{ transition:none!important } }
+
+#print{ display:none }
+@media print{
+  @page{ margin:0 }
+  html,body{ margin:0!important; padding:0!important; background:#fff!important; height:auto!important; overflow:visible!important }
+  body:has(#print)>*:not(#print){ display:none!important }
+  #print{ display:block } #print svg{ display:block; width:100vw; height:100vh; max-width:none; margin:0; border:0; box-shadow:none; break-after:page; break-inside:avoid; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  #print svg:last-child{ break-after:auto }
+}
