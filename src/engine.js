@@ -100,7 +100,9 @@ function fmtDate(iso, lang = 'en', cc){
 
 // ---- totals ----
 const isKra = (doc, biz) => usesKraTax(doc, biz) && !doc.etims?.skip && (doc.type === 'invoice' || doc.type === 'credit');
-const usesKraTax = (doc, biz) => biz.country === 'KE' || doc.currency === 'KES';
+const usesKraTax = (doc, biz) => biz.country === 'KE';   // eTIMS exists only for Kenyan businesses
+const rateOf = t => KRA_TAX[t] ? KRA_TAX[t].rate : +t || 0;
+const kraKey = t => KRA_TAX[t] ? t : +t === 16 ? 'B' : +t === 8 ? 'E' : 'D';
 function calc(doc, biz){
   const cur = doc.currency, kra = usesKraTax(doc, biz), R = n => roundCur(n, cur);
   const lines = doc.items.map(it => R((+it.q || 0) * (+it.r || 0)));
@@ -110,8 +112,8 @@ function calc(doc, biz){
   const k = sub ? (sub - disc) / sub : 1, G = {};
   doc.items.forEach((it, i) => {
     let key, rate;
-    if (kra){ key = KRA_TAX[it.t] ? it.t : 'D'; rate = KRA_TAX[key].rate; }
-    else { rate = doc.taxMode === 'none' ? 0 : +it.t || 0; key = String(rate); }
+    if (kra){ key = kraKey(it.t); rate = KRA_TAX[key].rate; }
+    else { rate = doc.taxMode === 'none' ? 0 : rateOf(it.t); key = String(rate); }
     const g = G[key] ??= { key, rate, gross: 0 }; g.gross += lines[i] * k;
   });
   const inc = doc.taxMode === 'inc';
@@ -384,8 +386,8 @@ function compose(doc, biz, lv, opt){
 
   // ---- line items ----
   const st = T.table, PX = st === 'grid' || st === 'fill' || st === 'zebra' ? 7 : 0;
-  const items = doc.items.filter(i => nz(i.d) || +i.r), rates = new Set(t.groups.map(g => g.key)), showTax = t.kra ? kra : doc.taxMode !== 'none' && rates.size > 1;
-  const cells = items.map(it => { const q = +it.q || 0, i = doc.items.indexOf(it); return { it, q: clean(q.toLocaleString(LOCALE[lang], { maximumFractionDigits: 3 })), u: unitText(it.u, q, lang), r: fmtNum(+it.r || 0, cur, lang), t: t.kra ? (KRA_TAX[it.t] ? it.t : 'D') : (+it.t || 0).toLocaleString(LOCALE[lang]) + '%', a: fmtNum(t.lines[i], cur, lang) }; });
+  const items = doc.items.filter(i => nz(i.d) || +i.r), rates = new Set(t.groups.map(g => g.key)), showTax = t.kra ? kra && (rates.size > 1 || biz.vatReg) : doc.taxMode !== 'none' && rates.size > 1;
+  const cells = items.map(it => { const q = +it.q || 0, i = doc.items.indexOf(it); return { it, q: clean(q.toLocaleString(LOCALE[lang], { maximumFractionDigits: 3 })), u: unitText(it.u, q, lang), r: fmtNum(+it.r || 0, cur, lang), t: t.kra && doc.etims?.cuInv ? kraKey(it.t) : rateOf(it.t).toLocaleString(LOCALE[lang]) + '%', a: fmtNum(t.lines[i], cur, lang) }; });
   const HS = Math.min(8.2, lv.fs), cw = (h, vals, b) => Math.max(textW(h, F, 1, HS), ...vals.map(v => textW(v, F, b, lv.fs)), 0);
   const hR = `${X.rate} (${sym})`, hA = `${X.amount} (${sym})`;
   const wA = cw(hA, cells.map(c => c.a), 1), wR = cw(hR, cells.map(c => c.r)), wT = showTax ? cw(X.tax, cells.map(c => c.t)) + 14 : 0, wQ = Math.min(80, cw(X.qty, cells.map(c => c.q + ' ' + c.u)));
@@ -420,7 +422,7 @@ function compose(doc, biz, lv, opt){
 
   // ---- totals, with payment details beside them ----
   const taxName = doc.taxLabel || COUNTRIES[biz.country]?.tax || 'Tax', rs = [], pct = n => (+n).toLocaleString(LOCALE[lang], { maximumFractionDigits: 2 }) + '%';
-  const taxed = t.groups.filter(g => g.rate || kra), extra = t.disc || taxed.length || t.wht || t.paid;
+  const taxed = t.groups.filter(g => g.rate || kra && doc.etims?.cuInv), extra = t.disc || taxed.length || t.wht || t.paid;
   if (extra) rs.push([X.subtotal, mny(t.sub)]);
   if (t.disc) rs.push([X.discount + (doc.disc.type === 'percent' ? ' ' + pct(doc.disc.value) : ''), mny(-t.disc)]);
   for (const g of taxed){
@@ -468,7 +470,7 @@ function compose(doc, biz, lv, opt){
       const qr = nz(E.qr) && qrMatrix(nz(E.qr)), qs = 68, h = Math.max(qr ? qs + 4 : 0, 15 + rows.length * LH) + 4; y += 15; room(h);
       let x = TL; if (qr){ const n = qr.length, u = qs / n; K.ops.push({ t:'qr', x, y, u, m: qr }); x += qs + 13; }
       let yy = head('KRA eTIMS', x, y) + 1; const kw = Math.max(...rows.map(r => textW(r[0], F, 0, S))) + 12; for (const [k, v] of rows){ text(k, x, base(yy, LH, S), { f: F, size: S, color: C.muted }); yy = para(wrap(v, F, 0, S, TR - x - kw), x + kw, yy, { f: F, size: S, lh: LH, color: C.ink }); } y = Math.max(y + (qr ? qs : 0), yy);
-    } else { y += 13; room(14); y = small('Draft for KRA eTIMS. This becomes a tax invoice once the control unit number and QR code are added.', TL, y, TR - TL, { color: C.muted, size: 7.8 }); }
+    } else { y += 13; room(14); y = small('Not yet registered with KRA eTIMS.', TL, y, TR - TL, { color: C.muted, size: 7.8 }); }
   }
 
   if (K.pages.length > 1 && !opt.multi) return compose(doc, biz, lv, { ...opt, multi: 1 });

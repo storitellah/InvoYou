@@ -1,5 +1,5 @@
 // Keeps InvoYou working offline. Raise VERSION with every release.
-const VERSION = 'invoyou-v20';
+const VERSION = 'invoyou-v21';
 const SHELL = ['/', '/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/icons/favicon-32.png'];
 
 self.addEventListener('install', e => {
