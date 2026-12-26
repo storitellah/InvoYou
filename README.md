@@ -17,9 +17,9 @@ Live at [invoyou.com](https://invoyou.com).
 
 ## KRA eTIMS
 
-Shown only to Kenyan businesses, on the eTIMS page and in the invoice editor. Their invoices follow the eTIMS fields: seller and buyer PIN, date and time, tax types A to E, and tax per type.
+Shown only once a business is saved with Kenya as its country, on the eTIMS page and in the invoice editor. Their invoices follow the eTIMS fields: seller and buyer PIN, date and time, tax types A to E, and tax per type.
 
-InvoYou does not transmit to KRA. The seller enters the sale in eTIMS, then adds the control unit number, signature and QR link to the invoice. Only then is the PDF titled "Tax invoice". Until then it says it is not registered. Sending invoices to KRA directly needs KRA approval as an integrator and a server.
+InvoYou does not transmit to KRA. The seller enters the sale in eTIMS, then adds the control unit number, signature and QR link to the invoice. Only then is the PDF titled "Tax invoice". Until then it is an ordinary invoice. Sending invoices to KRA directly needs KRA approval as an integrator and a server.
 
 ## Changing the app
 

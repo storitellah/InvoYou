@@ -100,7 +100,9 @@ function fmtDate(iso, lang = 'en', cc){
 
 // ---- totals ----
 const isKra = (doc, biz) => usesKraTax(doc, biz) && !doc.etims?.skip && (doc.type === 'invoice' || doc.type === 'credit');
-const usesKraTax = (doc, biz) => biz.country === 'KE';   // eTIMS exists only for Kenyan businesses
+// Kenyan suppliers only: a saved business with Kenya as its country, never a guess from the browser
+const isKenyan = biz => biz.country === 'KE' && !!(biz.name || '').trim();
+const usesKraTax = (doc, biz) => isKenyan(biz);
 const rateOf = t => KRA_TAX[t] ? KRA_TAX[t].rate : +t || 0;
 const kraKey = t => KRA_TAX[t] ? t : +t === 16 ? 'B' : +t === 8 ? 'E' : 'D';
 function calc(doc, biz){
@@ -470,7 +472,7 @@ function compose(doc, biz, lv, opt){
       const qr = nz(E.qr) && qrMatrix(nz(E.qr)), qs = 68, h = Math.max(qr ? qs + 4 : 0, 15 + rows.length * LH) + 4; y += 15; room(h);
       let x = TL; if (qr){ const n = qr.length, u = qs / n; K.ops.push({ t:'qr', x, y, u, m: qr }); x += qs + 13; }
       let yy = head('KRA eTIMS', x, y) + 1; const kw = Math.max(...rows.map(r => textW(r[0], F, 0, S))) + 12; for (const [k, v] of rows){ text(k, x, base(yy, LH, S), { f: F, size: S, color: C.muted }); yy = para(wrap(v, F, 0, S, TR - x - kw), x + kw, yy, { f: F, size: S, lh: LH, color: C.ink }); } y = Math.max(y + (qr ? qs : 0), yy);
-    } else { y += 13; room(14); y = small('Not yet registered with KRA eTIMS.', TL, y, TR - TL, { color: C.muted, size: 7.8 }); }
+    }
   }
 
   if (K.pages.length > 1 && !opt.multi) return compose(doc, biz, lv, { ...opt, multi: 1 });
